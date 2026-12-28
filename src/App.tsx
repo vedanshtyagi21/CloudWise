@@ -50,7 +50,7 @@ export default function App() {
             const { scenarios: list } = await request<{ scenarios: Scenario[] }>("/api/scenarios");
             if (alive) setScenarios(list);
           } catch (e) {
-            if (alive) setError(e instanceof Error ? e.message : "Saved scenarios are unavailable.");
+            if (alive) setError("Cost estimates are ready. To save and compare scenarios, connect a Neon PostgreSQL DATABASE_URL in Vercel.");
           }
         }
         const value = await request<Result>("/api/estimate", { method: "POST", body: JSON.stringify(initial) });
@@ -73,7 +73,7 @@ export default function App() {
     if (!name?.trim()) return;
     setSaving(true); setError("");
     try { const data = await request<{ scenario: Scenario }>("/api/scenarios", { method: "POST", body: JSON.stringify({ name: name.trim(), input: workload }) }); setScenarios((items) => [data.scenario, ...items]); setSaved(true); }
-    catch (e) { setError(e instanceof Error ? e.message : "Could not save scenario."); }
+    catch (e) { setError("Could not save this scenario. Add a Neon PostgreSQL DATABASE_URL to the Vercel project, then try again."); }
     finally { setSaving(false); }
   };
   const compare = async () => {
