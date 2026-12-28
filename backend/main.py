@@ -4,10 +4,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
-from .database import Base, engine, get_db
-from .models import Project, Scenario
-from .costing import estimate, simulate
-from .config import TARGET_UTILIZATION, MINIMUM_INSTANCES, SCALE_UP_DELAY_HOURS, MONTH_HOURS
+try:
+    from .database import Base, engine, get_db
+    from .models import Project, Scenario
+    from .costing import estimate, simulate
+    from .config import TARGET_UTILIZATION, MINIMUM_INSTANCES, SCALE_UP_DELAY_HOURS, MONTH_HOURS
+except ImportError:
+    # Vercel's FastAPI service root imports main.py as a top-level module.
+    from database import Base, engine, get_db
+    from models import Project, Scenario
+    from costing import estimate, simulate
+    from config import TARGET_UTILIZATION, MINIMUM_INSTANCES, SCALE_UP_DELAY_HOURS, MONTH_HOURS
 
 @asynccontextmanager
 async def lifespan(_app):
