@@ -1,0 +1,11 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/index.py": { "includeFiles": "backend/**" } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py/api/$1" },
+    { "source": "/health", "destination": "/api/index.py/health" },
+    { "source": "/scenario/(.*)", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
