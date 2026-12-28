@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Activity, ArrowDownRight, Bell, BookOpen, Boxes, Check, ChevronDown, CircleHelp, Cloud, CloudCog, Copy, Database, Gauge, GitCompareArrows, LayoutDashboard, LoaderCircle, Menu, Plus, Save, Server, Settings2, ShieldCheck, Sparkles, X } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL || "";
 type Workload = { trafficCurve: number[]; storageGb: number; dataTransferGb: number; userCount: number; osControl: boolean; campusOnly: boolean; dataSetGb: number };
 type LineItem = { model: string; deployment: string; compute: number; storage: number; transfer: number; total: number; capacity: number; notes: string };
 type Result = { estimate: { currency: string; periodDays: number; recommended: string; serviceModel: string; reason: string; deploymentModel: string; deploymentReason: string; assumptions: string[]; lines: LineItem[] }; elasticity: { points: { hour: number; demand: number; instancesNeeded: number; fixedInstances: number; servingInstances: number; wastePercent: number; breachHours: number; breachAt: number | null }[]; fixedHours: number; elasticHours: number; fixedCost: number; elasticCost: number; saved: number; savingsPercent: number; breachHours: number }; systemParameters: { targetUtilization: number; minimumInstances: number; scaleUpDelayHours: number; monthHours: number } };
