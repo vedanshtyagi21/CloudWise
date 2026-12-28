@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
 from sqlalchemy import DateTime, ForeignKey, Integer, String, JSON, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from .database import Base
+try:
+    from .database import Base
+except ImportError:
+    from database import Base
 
 class Project(Base):
     __tablename__ = "projects"
