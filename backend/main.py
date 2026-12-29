@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 import os
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, text
@@ -95,7 +95,7 @@ def save_scenario(payload: SaveRequest, db: Session = Depends(get_db)):
     return {"scenario": scenario_json(scenario), "shareUrl": f"/scenario/{scenario.id}"}
 
 @app.get("/api/scenarios/compare")
-def compare_scenarios(id: list[int], db: Session = Depends(get_db)):
+def compare_scenarios(id: list[int] = Query(...), db: Session = Depends(get_db)):
     if len(id) != 2 or id[0] == id[1]: raise HTTPException(400, "Choose two different scenarios.")
     scenarios = db.scalars(select(Scenario).where(Scenario.id.in_(id))).all()
     if len(scenarios) != 2: raise HTTPException(404, "One or both scenarios were not found.")
