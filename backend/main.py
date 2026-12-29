@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import os
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
@@ -59,9 +60,12 @@ def result_for(w: Workload):
                                  "scaleUpDelayHours": SCALE_UP_DELAY_HOURS, "monthHours": MONTH_HOURS}}
 
 @app.get("/health")
-def health(db: Session = Depends(get_db)):
-    try: db.execute(text("SELECT 1")); return {"status": "ok", "database": "connected"}
-    except Exception as exc: raise HTTPException(503, "Database is not available") from exc
+def health():
+    return {
+        "roll_no": os.getenv("ROLL_NO", "2500320101309"),
+        "problem": "Problem 2",
+        "commit": os.getenv("VERCEL_GIT_COMMIT_SHA") or os.getenv("GIT_COMMIT") or "unknown",
+    }
 
 @app.post("/api/estimate")
 def calculate(workload: Workload):
